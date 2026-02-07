@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-mini", "id": "bb1", "top": 46.6, "left": 122.4, "attrs": {} },
+    {
+      "type": "board-aitewinrobot-esp32c3-supermini",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 54, "left": -121, "attrs": { "color": "red" } },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -131.26,
+      "left": -18.97,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": -159.38, "left": 175.12, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -84,
+      "left": 318.6,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled1:SDA", "esp:8", "green", [ "v-28.8", "h-95.93", "v201.6" ] ],
+    [ "oled1:SCL", "esp:9", "green", [ "v-19.2", "h-105.3", "v192" ] ],
+    [ "esp:GND", "bb1:1t.a", "black", [ "h0" ] ],
+    [ "bb1:1t.b", "oled1:GND", "green", [ "v0", "h-28.8", "v-230.4", "h-96" ] ],
+    [ "esp:3V3", "bb1:1b.j", "green", [ "h32.87", "v141.36" ] ],
+    [ "oled1:VCC", "bb1:1b.i", "red", [ "v-19.2", "h57.75", "v307.2" ] ],
+    [ "esp:10", "led1:A", "green", [ "h-53.53", "v54.96" ] ],
+    [ "led1:C", "bb1:1t.c", "green", [ "v19.2", "h211.6", "v-28.8" ] ],
+    [ "imu1:VCC", "bb1:1b.h", "red", [ "v-28.8", "h-86.32", "v297.6" ] ],
+    [ "bb1:1t.d", "imu1:GND", "green", [ "v19.2", "h19.2", "v-278.4", "h76.8" ] ],
+    [ "esp:9", "imu1:SCL", "green", [ "h-91.93", "v-271.44", "h163.2" ] ],
+    [ "esp:8", "imu1:SDA", "green", [ "h-130.33", "v-242.64", "h345.6", "v48" ] ],
+    [ "bb1:1t.e", "bz1:1", "green", [ "v0", "h-9.6", "v9.6", "h211.2" ] ],
+    [ "bz1:2", "esp:2", "green", [ "v9.6", "h-278.8", "v67.2" ] ]
+  ],
+  "dependencies": {}
+}
